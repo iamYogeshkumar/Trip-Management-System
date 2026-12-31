@@ -1,6 +1,5 @@
-package com.tripsync.invitation.entity;
+package com.tripsync.itinerary.entity;
 
-import com.tripsync.itinerary.entity.Itinerary;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
