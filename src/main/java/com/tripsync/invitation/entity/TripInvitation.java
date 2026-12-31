@@ -1,0 +1,46 @@
+package com.tripsync.invitation.entity;
+
+import com.tripsync.trip.entity.Trip;
+import com.tripsync.trip.entity.TripMemberRole;
+import com.tripsync.user.entity.User;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "trip_invitation")
+public class TripInvitation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY,optional = false)
+    @JoinColumn(name = "trip_id")
+    private Trip trip;
+
+    @ManyToOne(fetch = FetchType.LAZY,optional = false)
+    @JoinColumn(name = "invited_by_id",nullable = false)
+    private User invitedBy;
+
+    @Column(name = "invitee_email",nullable = false,length = 150)
+    private String inviteeEmail;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false,length = 20)
+    private TripMemberRole proposeRole=TripMemberRole.VIEWER;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false,length = 20)
+    private InvitationStatus status=InvitationStatus.PENDING;
+
+    @Column(name = "expires_at",nullable = false)
+    private LocalDateTime expiresAt;
+
+}
