@@ -23,8 +23,10 @@ public class Trip  extends BaseEntity {
 
     @Column(nullable = false,length = 150)
     private  String title;
+
     @Column(nullable = false,length = 150)
     private String destination;
+
     @Column(length = 500)
     private  String description;
 

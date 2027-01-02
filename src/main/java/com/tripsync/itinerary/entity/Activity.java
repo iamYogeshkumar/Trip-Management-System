@@ -1,5 +1,6 @@
 package com.tripsync.itinerary.entity;
 
+import com.tripsync.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,7 +14,7 @@ import java.time.LocalTime;
 @NoArgsConstructor
 @Entity
 @Table(name = "activities")
-public class Activity {
+public class Activity  extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

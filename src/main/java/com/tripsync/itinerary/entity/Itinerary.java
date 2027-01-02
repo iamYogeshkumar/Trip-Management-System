@@ -1,5 +1,6 @@
 package com.tripsync.itinerary.entity;
 
+import com.tripsync.common.entity.BaseEntity;
 import com.tripsync.trip.entity.Trip;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -15,7 +16,7 @@ import java.time.LocalDate;
 @Table(name = "itinerary",uniqueConstraints = {
         @UniqueConstraint(name = "uk_itinerary_trip_date",columnNames = {"trip_id","itinerary_date"})
 })
-public class Itinerary {
+public class Itinerary extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

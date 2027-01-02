@@ -1,5 +1,6 @@
 package com.tripsync.invitation.entity;
 
+import com.tripsync.common.entity.BaseEntity;
 import com.tripsync.trip.entity.Trip;
 import com.tripsync.trip.entity.TripMemberRole;
 import com.tripsync.user.entity.User;
@@ -15,7 +16,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 @Table(name = "trip_invitation")
-public class TripInvitation {
+public class TripInvitation extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

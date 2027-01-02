@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface TripInvitationRepository extends JpaRepository<TripInvitation,Long> {
 
-    List<TripInvitation> findByEmailIgnoreCase(String email);
+    List<TripInvitation> findByInviteeEmailIgnoreCase(String email);
     List<TripInvitation> findByTripId(Long tripId);
     Optional<TripInvitation> findByIdAndInviteeEmailIgnoreCase(Long id, String inviteeEmail);
     boolean existsByTripIdAndInviteeEmailIgnoreCaseAndStatus(Long id, String inviteeEmail, InvitationStatus status);
